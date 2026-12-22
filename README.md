@@ -12,13 +12,14 @@
 | `ex03_scenarios.md` | Собеседование / инцидент / новая технология без ИИ |
 | `ex04_skills.md` | Самооценка 5 навыков и план для самого слабого |
 
-Запуск тестов:
+Запуск тестов. Нужен установленный Go 1.26 или новее. Команды выполняются из корня репозитория:
 
 ```sh
-./run.sh fixed   # PASS
-./run.sh buggy   # fatal error: stack overflow (это и есть баг)
-./run.sh shell   # консоль внутри контейнера golang:1.26-alpine
+go test -v -count=1 ./...                                      # исправленная версия, PASS
+go test -v -count=1 -tags buggy -run 'TestListSort$/two' ./...  # версия с багом, fatal error: stack overflow
 ```
+
+Без тега `buggy` Go собирает `ex01_fixed.go`. С тегом собирается `ex01_buggy.go`. `-count=1` каждый раз запускает тесты заново.
 
 ## Что я понял
 
