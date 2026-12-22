@@ -6,11 +6,11 @@
 - `ex01_fixed.go` - рабочая версия
 - `ex01_test.go` - тесты, которыми я воспроизвёл баг и подтвердил исправление
 
-Как запустить:
+Как запустить (нужен установленный Go):
 
 ```sh
-./run.sh buggy   # тесты против ex01_buggy.go -> fatal error: stack overflow
-./run.sh fixed   # тесты против ex01_fixed.go -> PASS
+go test -v -count=1 -tags buggy -run 'TestListSort$/two' ./...   # тесты против ex01_buggy.go -> fatal error: stack overflow
+go test -v -count=1 ./...   # тесты против ex01_fixed.go -> PASS
 ```
 
 Оба файла помечены тегами сборки Go (`//go:build buggy` / `//go:build !buggy`), поэтому лежат в одном пакете без конфликта имён.
